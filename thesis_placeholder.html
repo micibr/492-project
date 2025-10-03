@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Agents in Finance — Thesis & Posture (Placeholder App)</title>
+<style>
+  :root {
+    --bg: #0b0d10; --panel:#11151a; --muted:#9aa4ad; --text:#e6edf3; --accent:#78d0b6; --danger:#ff7b72; --warn:#f1c40f; --ok:#62c554; --line:#1f2630;
+  }
+  * { box-sizing: border-box }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background:var(--bg); color:var(--text) }
+  header { position:sticky; top:0; z-index:2; border-bottom:1px solid var(--line); background:linear-gradient(0deg, rgba(17,21,26,.9), rgba(17,21,26,.9)); backdrop-filter:saturate(160%) blur(6px) }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 16px }
+  h1 { font-size: 22px; margin: 0 }
+  .sub { color: var(--muted); font-size: 13px }
+  .tabs { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap }
+  .tab { border:1px solid var(--line); background:#0f1318; padding:8px 12px; border-radius:10px; cursor:pointer; font-size:14px }
+  .tab[aria-selected="true"] { outline:2px solid var(--accent); color:#071a14; background:var(--accent); font-weight:600 }
+  main { padding: 16px }
+  section.panel { display:none; border:1px solid var(--line); background:var(--panel); border-radius:16px; padding:16px; margin-bottom:18px }
+  section.panel.active { display:block }
+  h2 { font-size:18px; margin: 0 0 10px 0 }
+  h3 { font-size:16px; margin: 14px 0 6px }
+  p, li { color: var(--text); line-height:1.5 }
+  small, code, .muted { color: var(--muted) }
+  .grid { display:grid; gap:12px }
+  .grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  @media (max-width: 860px){ .grid.cols-2, .grid.cols-3{ grid-template-columns: 1fr } }
+  .card { border:1px solid var(--line); background:#0e1317; border-radius:14px; padding:14px }
+  .metrics { display:flex; gap:10px; flex-wrap:wrap }
+  .metric { background:#0c1116; border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:140px }
+  .badge { padding:3px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line) }
+  .risk-low{ background:#0e1a12; color:#a0e7b2; border-color:#14361f }
+  .risk-med{ background:#1a170c; color:#f4e19a; border-color:#3b2f11 }
+  .risk-high{ background:#1a0e0e; color:#ffb4ae; border-color:#3b1313 }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px }
+  button { background:#0f1318; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:8px 10px; cursor:pointer }
+  button.primary { background:var(--accent); color:#071a14; font-weight:700 }
+  button.warn { background:#1a170c; color:#f4e19a }
+  button.danger { background:#1a0e0e; color:#ffb4ae }
+  textarea, input[type="text"], select { width:100%; background:#0c1116; border:1px solid var(--line); color:var(--text); border-radius:10px; padding:8px }
+  .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:12px; color:#b8c2cc }
+  .table { width:100%; border-collapse: collapse }
+  .table th, .table td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top }
+  .right { text-align:right }
+  .muted { color: var(--muted) }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="row">
+        <div>
+          <h1>AI Agents in Finance — Thesis & Posture</h1>
+          <div class="sub">Authors: Aarush, Mike, Nausheer • UW — INFO 492 • Instructor: Frank Martinez • Date: Oct 3, 2025</div>
+        </div>
+        <div class="row" role="group" aria-label="Quick actions">
+          <button id="exportBtn" title="Download current state as JSON" class="primary">Export State</button>
+          <button id="resetBtn" title="Reset demo data" class="warn">Reset</button>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" aria-selected="true" data-tab="thesis">Thesis</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="dashboard">Defense Dashboard</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="queue">Action Queue (HITL)</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="telemetry">Agent Telemetry</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="lab">Red‑Team Lab</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="rbac">RBAC & Traits</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="risks">Risk Register</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="refs">Citations</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Thesis Panel -->
+    <section id="thesis" class="panel active">
+      <h2>Abstract</h2>
+      <p>Finance is a high‑value, high‑connectivity target in which adversaries exploit human workflows, complex vendor chains, and latency‑sensitive systems. Recent progress in large language models (LLMs) and agent frameworks enables both more convincing attacks and faster, more explainable defenses. This placeholder app embodies a defense‑first, offense‑aware posture: deploy agentic AI defenders that are constrained, auditable, and human‑in‑the‑loop (HITL), while modeling how AI‑enabled attackers will adapt.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Thesis Statement</h3>
+          <p>Use tool‑using, observable AI agents to reduce MTTA/MTTR in finance without sacrificing auditability or compliance (MRM, SOX, GLBA, PCI). Keep high‑risk actions HITL‑gated.</p>
+          <h3>Team & Industry</h3>
+          <ul>
+            <li><strong>Team:</strong> Aarush • Mike • Nausheer</li>
+            <li><strong>Industry:</strong> Finance (Defense)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Context & Ecosystem</h3>
+          <p>Core banks ↔ card networks ↔ PSPs ↔ exchanges/clearing ↔ custodians ↔ fintech/SaaS ↔ data providers ↔ regulators. Tech backbone: core banking, AML/KYC, fraud, SIEM/SOAR, IAM, HSM/KMS, EDR, data lakes.</p>
+          <p class="muted">Trust is enforced via contracts, attestations (SOC2/ISO), least‑privilege, keys, and incident playbooks.</p>
+        </div>
+      </div>
+      <div class="grid cols-3" style="margin-top:12px">
+        <div class="card">
+          <h3>Blue‑Sky Possibilities</h3>
+          <ul>
+            <li>Autonomic playbooks with formal approval proofs</li>
+            <li>Realtime provenance overlays for any decision</li>
+            <li>Continuous control validation via canaries</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>LLM Features Needed</h3>
+          <ul>
+            <li>Reliable function‑calling & grounded retrieval</li>
+            <li>Low‑latency streaming; constrained decoding</li>
+            <li>Robustness to prompt‑injection; immutable logs</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Human‑in‑the‑Loop</h3>
+          <p>Humans approve irreversible steps (funds holds, key rotation, limit changes). Agents handle low‑risk, reversible tasks autonomously.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Defense Dashboard -->
+    <section id="dashboard" class="panel">
+      <div class="row">
+        <h2>Defense Dashboard</h2>
+        <div><span class="badge">Posture: <strong id="postureTag">Defense</strong></span></div>
+      </div>
+      <div class="metrics" style="margin-top:10px">
+        <div class="metric"><div class="muted">MTTA</div><div id="mtta" style="font-size:22px;font-weight:700">6m</div></div>
+        <div class="metric"><div class="muted">MTTR</div><div id="mttr" style="font-size:22px;font-weight:700">38m</div></div>
+        <div class="metric"><div class="muted">Replayable</div><div id="replay" style="font-size:22px;font-weight:700">100%</div></div>
+      </div>
+      <div class="grid cols-2" style="margin-top:12px">
+        <div class="card">
+          <h3>Latest Detections</h3>
+          <ul id="detections" style="list-style: none; padding-left:0; margin:0"></ul>
+        </div>
+        <div class="card">
+          <h3>Open HITL Actions</h3>
+          <ul id="queueSummary" style="list-style:none; padding-left:0; margin:0"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Queue (HITL) -->
+    <section id="queue" class="panel">
+      <div class="row"><h2>Action Queue (HITL)</h2><div class="muted">Approve or reject proposed actions</div></div>
+      <div id="queueList" class="grid cols-1" style="margin-top:10px"></div>
+    </section>
+
+    <!-- Telemetry -->
+    <section id="telemetry" class="panel">
+      <div class="row"><h2>Agent Telemetry</h2>
+        <div class="row" style="gap:6px">
+          <input id="tlSearch" type="text" placeholder="Search telemetry… (e.g., prompt, tool)" />
+          <button id="tlClear">Clear</button>
+        </div>
+      </div>
+      <table class="table" id="tlTable" style="margin-top:10px">
+        <thead><tr><th>Time</th><th>Kind</th><th>Summary</th><th>Details</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Red-Team Lab -->
+    <section id="lab" class="panel">
+      <div class="row"><h2>Red‑Team Lab (Sandbox)</h2><span class="badge risk-med">Safe • Synthetic</span></div>
+      <div class="grid cols-3" style="margin-top:10px">
+        <div class="card">
+          <h3>BEC at Quarter‑End</h3>
+          <p class="muted">Phishing targeting CFO; altered wire details; dual approval window.</p>
+          <button data-scenario="bec">Run Scenario</button>
+        </div>
+        <div class="card">
+          <h3>Burst Account Takeover</h3>
+          <p class="muted">Compromised credentials → rapid small transfers → mule chaining.</p>
+          <button data-scenario="ato">Run Scenario</button>
+        </div>
+        <div class="card">
+          <h3>Vendor SBOM Delta</h3>
+          <p class="muted">New vulnerable component detected in vendor X.</p>
+          <button data-scenario="sbom">Run Scenario</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>Scenario Output</h3>
+        <pre id="labOut" class="kbd" style="white-space:pre-wrap"></pre>
+      </div>
+    </section>
+
+    <!-- RBAC & Traits -->
+    <section id="rbac" class="panel">
+      <h2>RBAC & Role Traits</h2>
+      <div class="grid cols-2" style="margin-top:10px">
+        <div class="card">
+          <h3>Front‑Office</h3>
+          <p>Traders, advisors, relationship managers — fast, KPI‑driven, risk‑aware.</p>
+        </div>
+        <div class="card">
+          <h3>Risk & Compliance</h3>
+          <p>Market/credit/ops risk, MRM, AML/KYC, fraud ops, internal audit — skeptical, documentation‑first.</p>
+        </div>
+        <div class="card">
+          <h3>Operations</h3>
+          <p>Payments/treasury ops, clearing/settlement — exception handling, precision.</p>
+        </div>
+        <div class="card">
+          <h3>Security & Tech</h3>
+          <p>SOC analysts, IR, red team, IAM, SRE/Platform, data eng — calm, curious, automation‑first.</p>
+        </div>
+        <div class="card">
+          <h3>Governance</h3>
+          <p>CISO, CRO, CCO, CIO, DPO, Legal, Board Risk — conservative, accountability‑focused.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Risk Register -->
+    <section id="risks" class="panel">
+      <h2>Risk Register</h2>
+      <table class="table" style="margin-top:10px">
+        <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Prompt‑injection / exfiltration</td><td>Med</td><td>High</td><td>Strict tool schemas, output filters, isolation, allow‑lists, red‑teaming</td></tr>
+          <tr><td>Latency regression</td><td>Med</td><td>High</td><td>Budgets per step, streaming, async pipelines, caching</td></tr>
+          <tr><td>Retrieval errors / hallucinations</td><td>Med</td><td>Med</td><td>Grounded retrieval with citations, confidence thresholds, HITL gates</td></tr>
+          <tr><td>Over‑automation</td><td>Low</td><td>High</td><td>Risk tiers, reversible actions, approvals for destructive steps</td></tr>
+          <tr><td>Model drift</td><td>Med</td><td>Med</td><td>Continuous eval, canary deploys, scheduled re‑validation, version pinning</td></tr>
+          <tr><td>Compliance gaps</td><td>Low</td><td>High</td><td>MRM docs, audit logs, change control, periodic attestations</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Citations -->
+    <section id="refs" class="panel">
+      <h2>Citations & Disclosures</h2>
+      <ul>
+        <li>Basel Committee on Banking Supervision (2021). <em>Principles for operational resilience.</em></li>
+        <li>FFIEC (2019). <em>Architecture, Infrastructure, and Operations.</em></li>
+        <li>ISO/IEC (2022). 27001: Information security management systems.</li>
+        <li>MITRE (2024). ATT&CK® for Enterprise.</li>
+        <li>NIST (2023). AI Risk Management Framework (AI RMF 1.0).</li>
+        <li>NIST (2020). SP 800‑53 Rev. 5.</li>
+      </ul>
+      <p class="muted">LLMs disclosure: This placeholder app and draft content were generated and organized with the assistance of an AI system (ChatGPT).</p>
+    </section>
+  </main>
+
+<script>
+(function(){
+  // ---------- Simple State ----------
+  const state = {
+    metrics: { mttaMin: 6, mttrMin: 38, replayablePct: 100 },
+    posture: 'Defense',
+    queue: [
+      { id:'A-1021', title:'Hold $45k wire: anomalous beneficiary', risk:'high', evidence:'Score 0.92; geo-IP mismatch; first-seen<24h; policy 7.3', proposedBy:'Transactional Anomaly Agent', createdAt:new Date().toISOString() },
+      { id:'A-1022', title:'Rotate API token for vendor X', risk:'med', evidence:'SBOM delta: vulnerable component v2.4', proposedBy:'Vendor-Risk Watcher', createdAt:new Date().toISOString() },
+    ],
+    telemetry: [
+      { id: 'T-1', kind:'prompt', summary:'Summarize correlated SIEM alerts', details:'Topology: acct=49218; ip=203.0.113.9', at: new Date().toISOString() },
+      { id: 'T-2', kind:'tool', summary:'fraudScore(txn=847219)', details:'score=0.92, features=[geo, firstSeen, velocity]', at: new Date().toISOString() },
+      { id: 'T-3', kind:'decision', summary:'Proposed hold on wire $45k', details:'risk=high; requires dual approval', at: new Date().toISOString() },
+    ],
+    detections: [
+      { id:'D-9001', text:'Clustered BEC indicators in finance@ inbox' },
+      { id:'D-9002', text:'Payment velocity spike for acct 49218' },
+      { id:'D-9003', text:'Vendor X SBOM delta: openssl v2.4' },
+    ],
+    activity: []
+  };
+
+  // ---------- Utilities ----------
+  const $ = (sel, el=document) => el.querySelector(sel);
+  const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+  const fmtDate = iso => new Date(iso).toLocaleString();
+  const riskBadge = r => ({
+    low: '<span class="badge risk-low">low</span>',
+    med: '<span class="badge risk-med">med</span>',
+    high:'<span class="badge risk-high">high</span>'
+  })[r] || r;
+
+  function download(filename, text) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], {type:'application/json'}));
+    a.download = filename;
+    a.click();
+  }
+
+  function syncMetrics(){
+    $('#mtta').textContent = state.metrics.mttaMin + 'm';
+    $('#mttr').textContent = state.metrics.mttrMin + 'm';
+    $('#replay').textContent = state.metrics.replayablePct + '%';
+    $('#postureTag').textContent = state.posture;
+  }
+
+  function renderDetections(){
+    const ul = $('#detections');
+    if(!ul) return;
+    ul.innerHTML = '';
+    state.detections.forEach(d => {
+      const li = document.createElement('li');
+      li.className = 'row';
+      li.style.borderBottom = '1px solid var(--line)';
+      li.style.padding = '8px 0';
+      li.innerHTML = `<span>${d.text}</span><small class="muted">${d.id}</small>`;
+      ul.appendChild(li);
+    });
+  }
+
+  function renderQueueSummary(){
+    const ul = $('#queueSummary');
+    if(!ul) return;
+    ul.innerHTML = '';
+    state.queue.forEach(a => {
+      const li = document.createElement('li');
+      li.style.padding = '8px 0';
+      li.style.borderBottom = '1px solid var(--line)';
+      li.innerHTML = `<div class="row"><div><strong>${a.title}</strong><div class="muted">${a.proposedBy} • ${fmtDate(a.createdAt)}</div></div><div>${riskBadge(a.risk)}</div></div>`;
+      ul.appendChild(li);
+    });
+  }
+
+  function renderQueueList(){
+    const root = $('#queueList');
+    if(!root) return;
+    root.innerHTML = '';
+    state.queue.forEach(a => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="row"><strong>${a.title}</strong><div>${riskBadge(a.risk)}</div></div>
+        <div class="muted" style="margin:6px 0">Proposed by ${a.proposedBy} • ${fmtDate(a.createdAt)}</div>
+        <div style="margin:8px 0"><span class="muted">Evidence:</span> ${a.evidence}</div>
+        <div class="row">
+          <div class="muted">ID: ${a.id}</div>
+          <div>
+            <button class="approve" data-id="${a.id}">Approve</button>
+            <button class="reject danger" data-id="${a.id}">Reject</button>
+          </div>
+        </div>`;
+      root.appendChild(card);
+    });
+  }
+
+  function renderTelemetry(filter=''){
+    const tbody = $('#tlTable tbody');
+    if(!tbody) return;
+    tbody.innerHTML = '';
+    const q = filter.trim().toLowerCase();
+    state.telemetry
+      .filter(t => !q || (t.kind+" "+t.summary+" "+(t.details||'')).toLowerCase().includes(q))
+      .forEach(t => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${fmtDate(t.at)}</td><td>${t.kind}</td><td>${t.summary}</td><td><small class="muted">${t.details||''}</small></td>`;
+        tbody.appendChild(tr);
+      })
+  }
+
+  function addActivity(line){ state.activity.push(line); }
+
+  function addTelemetry(kind, summary, details){
+    state.telemetry.unshift({ id: 'T-'+(Math.random()*1e6|0), kind, summary, details, at: new Date().toISOString() });
+    renderTelemetry($('#tlSearch')?.value||'');
+  }
+
+  function approve(id){
+    const idx = state.queue.findIndex(a=>a.id===id);
+    if(idx>-1){
+      const a = state.queue[idx];
+      state.queue.splice(idx,1);
+      addActivity(`Approved ${a.id}: ${a.title}`);
+      addTelemetry('decision','Approved action', `${a.id} • ${a.title}`);
+      // optimistic metric lift
+      state.metrics.mttaMin = Math.max(3, state.metrics.mttaMin - 1);
+      syncMetrics();
+      renderQueueSummary();
+      renderQueueList();
+    }
+  }
+
+  function reject(id){
+    const idx = state.queue.findIndex(a=>a.id===id);
+    if(idx>-1){
+      const a = state.queue[idx];
+      state.queue.splice(idx,1);
+      addActivity(`Rejected ${a.id}: ${a.title}`);
+      addTelemetry('decision','Rejected action', `${a.id} • ${a.title}`);
+      renderQueueSummary();
+      renderQueueList();
+    }
+  }
+
+  // ---------- Tab wiring ----------
+  $$(".tab").forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      $$(".tab").forEach(b=>b.setAttribute('aria-selected','false'));
+      btn.setAttribute('aria-selected','true');
+      const id = btn.dataset.tab;
+      $$("section.panel").forEach(p=>p.classList.remove('active'));
+      $('#'+id).classList.add('active');
+    });
+  });
+
+  // ---------- Buttons ----------
+  $('#exportBtn').addEventListener('click', ()=>{
+    download('finance-ai-defense-state.json', JSON.stringify(state, null, 2));
+  });
+
+  $('#resetBtn').addEventListener('click', ()=>{
+    location.reload();
+  });
+
+  // ---------- Queue actions (event delegation) ----------
+  document.addEventListener('click', (e)=>{
+    const t = e.target;
+    if(!(t instanceof HTMLElement)) return;
+    if(t.classList.contains('approve')) approve(t.dataset.id);
+    if(t.classList.contains('reject')) reject(t.dataset.id);
+    if(t.matches('section#lab button[data-scenario]')) runScenario(t.getAttribute('data-scenario'));
+  });
+
+  // ---------- Telemetry search ----------
+  $('#tlSearch').addEventListener('input', (e)=>{
+    renderTelemetry(e.target.value);
+  });
+  $('#tlClear').addEventListener('click', ()=>{
+    $('#tlSearch').value = '';
+    renderTelemetry('');
+  });
+
+  // ---------- Scenarios ----------
+  function enqueueAction(a){ state.queue.push(a); renderQueueSummary(); renderQueueList(); }
+
+  function runScenario(kind){
+    let out = '';
+    if(kind==='bec'){
+      out = 'BEC Scenario → CFO-targeted phish; altered beneficiary details; dual approval window. Agents propose hold on $45k wire.';
+      enqueueAction({ id:'A-'+(1000+Math.random()*9000|0), title:'Hold $45k wire: suspected BEC', risk:'high', evidence:'Spoofed domain; language model similarity 0.96; policy FRD-7.3', proposedBy:'Log‑Triage Copilot', createdAt:new Date().toISOString() });
+      addTelemetry('event','BEC scenario executed','Added high-risk hold action');
+    }
+    if(kind==='ato'){
+      out = 'ATO Scenario → Rapid small transfers; device fingerprint mismatch; mule chain suspected. Agents propose step‑up auth & temporary holds.';
+      enqueueAction({ id:'A-'+(1000+Math.random()*9000|0), title:'Step‑up auth on acct 49218', risk:'med', evidence:'Device fingerprint mismatch; velocity spike', proposedBy:'Transactional Anomaly Agent', createdAt:new Date().toISOString() });
+      addTelemetry('event','ATO scenario executed','Proposed step‑up auth');
+    }
+    if(kind==='sbom'){
+      out = 'SBOM Delta Scenario → Vendor X introduces vulnerable component v2.4. Agents propose API token rotation.';
+      enqueueAction({ id:'A-'+(1000+Math.random()*9000|0), title:'Rotate API token for vendor X', risk:'med', evidence:'SBOM delta: vulnerable component v2.4', proposedBy:'Vendor‑Risk Watcher', createdAt:new Date().toISOString() });
+      addTelemetry('tool','sbomCheck(vendorX)','delta=v2.4');
+    }
+    $('#labOut').textContent = out + '\n— Added to Action Queue.';
+  }
+
+  // ---------- Initial render ----------
+  syncMetrics();
+  renderDetections();
+  renderQueueSummary();
+  renderQueueList();
+  renderTelemetry('');
+})();
+</script>
+</body>
+</html>
