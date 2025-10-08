@@ -70,6 +70,7 @@
         <button class="tab" role="tab" aria-selected="false" data-tab="rbac">RBAC & Traits</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="risks">Risk Register</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="refs">Citations</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="fraud">Fraud Demo</button>
       </nav>
     </div>
   </header>
@@ -243,6 +244,98 @@
         <li>NIST (2020). SP 800‑53 Rev. 5.</li>
       </ul>
       <p class="muted">LLMs disclosure: This placeholder app and draft content were generated and organized with the assistance of an AI system (ChatGPT).</p>
+    </section>
+
+    <!-- Fraud Demo -->
+    <section id="fraud" class="panel">
+      <h2>Fraud-Case Co-Pilot (Finance • Protect)</h2>
+      <div class="row">
+        <div>
+          <p><strong>Hypothesis:</strong> Agent reduces average case-review time by ≥30% while maintaining recall ≥0.80 and precision ≥0.75.</p>
+          <p class="muted"><strong>Thresholds:</strong> recall ≥ 0.80, precision ≥ 0.75, refusal ≤ 15%, avg LLM latency ≤ 2s.</p>
+        </div>
+        <div>
+          <span class="badge risk-med">Synthetic Data • Deterministic Rules</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="grid cols-2" style="margin-top: 16px;">
+        <div class="card">
+          <h3>Batch Processing</h3>
+          <p class="muted">Process 200 synthetic transactions and analyze performance metrics.</p>
+          <button id="runBatchBtn" class="primary">Run Batch (200)</button>
+        </div>
+        <div class="card">
+          <h3>Single Case</h3>
+          <p class="muted">Test individual transaction processing (e.g., T001, T002).</p>
+          <div class="row" style="gap: 8px; margin-top: 8px;">
+            <input id="singleTxnInput" type="text" placeholder="Transaction ID (e.g., T001)" />
+            <button id="runSingleBtn">Run One</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrics Tiles -->
+      <div class="metrics" style="margin-top: 20px;">
+        <div class="metric">
+          <div class="muted">Precision</div>
+          <div id="fraudPrecision" style="font-size:22px;font-weight:700">-</div>
+        </div>
+        <div class="metric">
+          <div class="muted">Recall</div>
+          <div id="fraudRecall" style="font-size:22px;font-weight:700">-</div>
+        </div>
+        <div class="metric">
+          <div class="muted">Avg Latency</div>
+          <div id="fraudLatency" style="font-size:22px;font-weight:700">-</div>
+        </div>
+        <div class="metric">
+          <div class="muted">Refusal Rate</div>
+          <div id="fraudRefusal" style="font-size:22px;font-weight:700">-</div>
+        </div>
+      </div>
+
+      <!-- Confusion Matrix -->
+      <div class="grid cols-2" style="margin-top: 20px;">
+        <div class="card">
+          <h3>Confusion Matrix</h3>
+          <table class="table" id="confusionMatrix">
+            <tbody>
+              <tr><td>True Positives (TP)</td><td>-</td></tr>
+              <tr><td>False Positives (FP)</td><td>-</td></tr>
+              <tr><td>False Negatives (FN)</td><td>-</td></tr>
+              <tr><td>True Negatives (TN)</td><td>-</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Audit & Download</h3>
+          <p class="muted">Download complete audit log with all case results and decisions.</p>
+          <button id="downloadAuditBtn" class="primary">Download Audit Log (JSONL)</button>
+        </div>
+      </div>
+
+      <!-- Live Log Table -->
+      <div class="card" style="margin-top: 20px;">
+        <h3>Live Case Log</h3>
+        <p class="muted">Real-time processing results (showing last 20 cases).</p>
+        <table class="table" id="fraudLogTable" style="margin-top: 10px;">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Txn ID</th>
+              <th>Decision</th>
+              <th>Confidence</th>
+              <th>Flags</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="6" class="muted" style="text-align: center; padding: 20px;">No cases processed yet. Run a batch or single case to see results.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 
@@ -458,6 +551,13 @@
   renderQueueList();
   renderTelemetry('');
 })();
+
+  // ---------- Expose telemetry function for fraud demo ----------
+  window.__telemetryAdd = (kind, summary, details) => addTelemetry(kind, summary, details);
+})();
 </script>
+
+<!-- Fraud Demo Script -->
+<script src="fraud-copilot/frontend/assets/fraud-demo.js"></script>
 </body>
 </html>

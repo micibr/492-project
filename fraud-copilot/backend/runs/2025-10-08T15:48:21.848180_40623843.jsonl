@@ -1,0 +1,10 @@
+{"run_id": "2025-10-08T15:48:21.848180_40623843", "txn_id": "T001", "decision": "LEGIT", "confidence": 0.6375, "flags": [], "latency_ms": 0, "true_label": "LEGIT", "ts": "2025-10-08T15:48:21.848225"}
+{"run_id": "2025-10-08T15:48:21.848180_40623843", "txn_id": "T002", "decision": "FRAUD", "confidence": 0.8, "flags": ["new_device", "large_amount", "merchant_unseen"], "latency_ms": 0, "true_label": "FRAUD", "ts": "2025-10-08T15:48:21.848457"}
+{"run_id": "2025-10-08T15:48:21.848180_40623843", "txn_id": "T003", "decision": "LEGIT", "confidence": 0.645, "flags": [], "latency_ms": 0, "true_label": "LEGIT", "ts": "2025-10-08T15:48:21.848544"}
+{"run_id": "2025-10-08T15:48:21.848180_40623843", "txn_id": "T004", "decision": "FRAUD", "confidence": 0.75, "flags": ["new_device", "merchant_unseen"], "latency_ms": 0, "true_label": "FRAUD", "ts": "2025-10-08T15:48:21.848603"}
+{"run_id": "2025-10-08T15:48:21.848180_40623843", "txn_id": "T005", "decision": "LEGIT", "confidence": 0.63, "flags": [], "latency_ms": 0, "true_label": "LEGIT", "ts": "2025-10-08T15:48:21.848657"}
+{"run_id": "2025-10-08T15:48:21.848180_40623843", "txn_id": "T006", "decision": "FRAUD", "confidence": 0.75, "flags": ["large_amount", "velocity_spike"], "latency_ms": 0, "true_label": "FRAUD", "ts": "2025-10-08T15:48:21.848706"}
+{"run_id": "2025-10-08T15:48:21.848180_40623843", "txn_id": "T007", "decision": "LEGIT", "confidence": 0.655, "flags": [], "latency_ms": 0, "true_label": "LEGIT", "ts": "2025-10-08T15:48:21.848753"}
+{"run_id": "2025-10-08T15:48:21.848180_40623843", "txn_id": "T008", "decision": "FRAUD", "confidence": 0.8, "flags": ["new_device", "large_amount", "merchant_unseen"], "latency_ms": 0, "true_label": "FRAUD", "ts": "2025-10-08T15:48:21.848797"}
+{"run_id": "2025-10-08T15:48:21.848180_40623843", "txn_id": "T009", "decision": "LEGIT", "confidence": 0.62, "flags": [], "latency_ms": 0, "true_label": "LEGIT", "ts": "2025-10-08T15:48:21.848841"}
+{"run_id": "2025-10-08T15:48:21.848180_40623843", "txn_id": "T010", "decision": "LEGIT", "confidence": 0.6699999999999999, "flags": [], "latency_ms": 0, "true_label": "LEGIT", "ts": "2025-10-08T15:48:21.848884"}

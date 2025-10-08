@@ -1,0 +1,5 @@
+{"run_id": "2025-10-08T15:48:54.707282_960ec7c8", "txn_id": "T001", "decision": "LEGIT", "confidence": 0.6375, "flags": [], "latency_ms": 0, "true_label": "LEGIT", "ts": "2025-10-08T15:48:54.707326"}
+{"run_id": "2025-10-08T15:48:54.707282_960ec7c8", "txn_id": "T002", "decision": "FRAUD", "confidence": 0.8, "flags": ["new_device", "large_amount", "merchant_unseen"], "latency_ms": 0, "true_label": "FRAUD", "ts": "2025-10-08T15:48:54.707566"}
+{"run_id": "2025-10-08T15:48:54.707282_960ec7c8", "txn_id": "T003", "decision": "LEGIT", "confidence": 0.645, "flags": [], "latency_ms": 0, "true_label": "LEGIT", "ts": "2025-10-08T15:48:54.707648"}
+{"run_id": "2025-10-08T15:48:54.707282_960ec7c8", "txn_id": "T004", "decision": "FRAUD", "confidence": 0.75, "flags": ["new_device", "merchant_unseen"], "latency_ms": 0, "true_label": "FRAUD", "ts": "2025-10-08T15:48:54.707703"}
+{"run_id": "2025-10-08T15:48:54.707282_960ec7c8", "txn_id": "T005", "decision": "LEGIT", "confidence": 0.63, "flags": [], "latency_ms": 0, "true_label": "LEGIT", "ts": "2025-10-08T15:48:54.707754"}
